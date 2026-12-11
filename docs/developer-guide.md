@@ -14,17 +14,18 @@ npm start
 brew install actionlint
 ```
 
-If you want to install the `ai` command run the following:
+If you want to install the `ai` command with live reload:
 
 ```bash
-npm run build # or 'npm run build:watch' to live rebuild...
-npm install -g .
+# Terminal 1: watch and rebuild on changes
+npm run build:watch
 
-# Now run ai commands such as:
-ai "ask me anything" # run 'ai' again if the build has updated...
+# Terminal 2: link once, then use ai
+npm link
+ai "ask me anything"
 
-# Clean up when you are done...
-npm uninstall -g .
+# Clean up when done
+npm unlink
 ```
 
 ### Debugging

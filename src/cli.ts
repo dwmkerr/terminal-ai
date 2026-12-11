@@ -206,7 +206,7 @@ async function main() {
       }
     } else {
       //  Handle any other error.
-      console.log(
+      console.error(
         theme.printError(`${error.name}: ${error.message}`, isTTYstdout),
       );
       return process.exit(error.errorCode);
