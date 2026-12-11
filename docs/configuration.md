@@ -9,6 +9,7 @@ This guide explains how the configuration system works, how to configure differe
 
 <!-- vim-markdown-toc GFM -->
 
+- [Common Environment Variables](#common-environment-variables)
 - [Configuration Essentials](#configuration-essentials)
     - [Basic LLM Configuration](#basic-llm-configuration)
     - [Advanced LLM Configuration](#advanced-llm-configuration)
@@ -18,6 +19,28 @@ This guide explains how the configuration system works, how to configure differe
 - [Reference Configuration](#reference-configuration)
 
 <!-- vim-markdown-toc -->
+
+## Common Environment Variables
+
+Terminal AI automatically detects common AI provider environment variables. This is convenient if you work on projects that already use these variables.
+
+| Environment Variable | Provider | Default Model |
+|---------------------|----------|---------------|
+| `OPENAI_API_KEY` | OpenAI | `gpt-4o` |
+| `ANTHROPIC_API_KEY` | Anthropic | `claude-sonnet-4-20250514` |
+
+If these variables are set and no explicit configuration exists, Terminal AI will use the detected provider and default model.
+
+**Priority order:**
+
+1. Explicit configuration (`~/.ai/config.yaml`)
+2. `AI_*` environment variables (`AI_API_KEY`, `AI_MODEL`, etc.)
+3. Common provider environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`)
+
+Terminal AI also loads `.env` files from the current directory, making it easy to use project-specific API keys.
+
+> [!NOTE]
+> The `AI_*` environment variables and configuration file always take precedence over common provider variables. The auto-detection is a convenience for projects that already have `OPENAI_API_KEY` or similar configured.
 
 ## Configuration Essentials
 

@@ -17,3 +17,11 @@ test-e2e: # run end-to-end tests
 test-e2e-assistants: # run end-to-end tests with the assistants api
 	./tests/test-chat.sh ai '--assistant'
 	./tests/test-file-input.sh ai '--assistant'
+
+.PHONY: evaluations
+evaluations: # run evaluations
+	./evaluations/run-all.sh
+
+.PHONY: evaluations-report
+evaluations-report: # generate HTML report from evaluation results
+	./evaluations/generate-report.sh

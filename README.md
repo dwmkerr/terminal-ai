@@ -1,6 +1,7 @@
 <p align="center">
   <h2 align="center"><code>🧠 terminal-ai</code></h2>
-      <h3 align="center">Effortless AI in the shell. Maintain your flow and be more effective.</h3>
+      <h3 align="center">Unopinionated AI for the Shell. A lightweight AI CLI for scripts, pipelines, and automation, with a universal client for MCP, A2A, and other AI protocols.
+.</h3>
       <h5 align="center">Supports OpenAI, Gemini, Claude, Ollama, MSTY, LiteLLM and many more.</h5>
   <p align="center">
       <img src="./docs/casts/terminal-ai-homepage.svg" alt="Demo Recording of Terminal AI" style="max-width: 100%;">
@@ -338,6 +339,20 @@ To configure multiple providers or advanced options, check the [Configuration Do
 ## Integrations
 
 Integration is available out-of-the-box for [Langfuse](https://langfuse.com/). See the [Integrations Guide](./docs/integrations.md) for details.
+
+## Evaluations
+
+Evaluations test that `ai` behaves correctly in key scenarios. Find them in the [`evaluations/`](./evaluations/) folder.
+
+Run locally:
+
+```bash
+make eval
+```
+
+Each evaluation has a `run.sh` script and a `grader.sh` that verifies output. Results are generated as HTML in `evaluations/output/`.
+
+Evaluations run automatically on pull requests via GitHub Actions.
 
 ## Documentation
 
